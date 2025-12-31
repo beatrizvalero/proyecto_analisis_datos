@@ -1,3 +1,4 @@
+import pandas
 import pandas as pd
 import json
 import os
@@ -95,3 +96,8 @@ datos = [
     {"fecha": "2025-12-31", "hora_programada": "07:30", "hora_tomada": "10:00", "medicamento": "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-31", "hora_programada": "08:00", "hora_tomada": "10:15", "medicamento": "levotiroxina", "dosis": "0.05 mg"}
 ]
+
+df = pandas.DataFrame(
+    datos,
+    columns=["fecha", "hora_programada", "hora_tomada", "medicamento", "dosis"]
+)
