@@ -12,3 +12,86 @@ med2 = Medicina("ibuprofeno", 400, "mg")
 med3 = Medicina("omeprazol", 20, "mg")
 
 med1.tomar()
+
+medicinas = [
+    {"nombre": med1.nombre, "valor": med1.valor, "unidad": med1.unidad, "tomada": med1.tomada},
+    {"nombre": med2.nombre, "valor": med2.valor, "unidad": med2.unidad, "tomada": med2.tomada},
+    {"nombre": med3.nombre, "valor": med3.valor, "unidad": med3.unidad, "tomada": med3.tomada}
+]
+
+with open("medicinas.json", "w") as json_file:
+    json.dump(medicinas, json_file)
+
+with open("medicinas.json", "r") as json_file:
+    data = json.load(json_file)
+
+lista_medicinas = []
+
+for medicina in data:
+    med = Medicina(medicina["nombre"], medicina["valor"], medicina["unidad"])
+
+    if medicina["tomada"]:
+        med.tomar()
+
+    lista_medicinas.append(med)
+
+
+datos = [
+    {"fecha": "2025-12-01", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-01", "hora_programada": "08:00", "hora_tomada": "08:05", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+    {"fecha": "2025-12-01", "hora_programada": "21:00", "hora_tomada": "21:00", "medicamento": "ibuprofeno", "dosis": "400 mg"},
+
+    {"fecha": "2025-12-02", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-02", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-03", "hora_programada": "07:30", "hora_tomada": "07:35", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-03", "hora_programada": "08:00", "hora_tomada": "08:10", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-04", "hora_programada": "07:30", "hora_tomada": "", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-04", "hora_programada": "08:00", "hora_tomada": "08:20", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+    {"fecha": "2025-12-04", "hora_programada": "22:00", "hora_tomada": "22:00", "medicamento": "ibuprofeno", "dosis": "400 mg"},
+
+    {"fecha": "2025-12-05", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-05", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-06", "hora_programada": "07:30", "hora_tomada": "", "medicamento":  "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-06", "hora_programada": "08:00", "hora_tomada": "", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-07", "hora_programada": "07:30", "hora_tomada": "08:15", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-07", "hora_programada": "08:00", "hora_tomada": "09:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-08", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-08", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-09", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-09", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-10", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-10", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+    {"fecha": "2025-12-10", "hora_programada": "21:30", "hora_tomada": "21:40", "medicamento": "ibuprofeno", "dosis": "400 mg"},
+
+    {"fecha": "2025-12-11", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-11", "hora_programada": "08:00", "hora_tomada": "08:05", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-12", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-12", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-13", "hora_programada": "07:30", "hora_tomada": "", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-13", "hora_programada": "08:00", "hora_tomada": "", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-14", "hora_programada": "07:30", "hora_tomada": "08:00", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-14", "hora_programada": "08:00", "hora_tomada": "09:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+    {"fecha": "2025-12-14", "hora_programada": "22:00", "hora_tomada": "22:00", "medicamento": "ibuprofeno", "dosis": "400 mg"},
+
+    {"fecha": "2025-12-15", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-15", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-24", "hora_programada": "07:30", "hora_tomada": "", "medicamento": "omeprazol","dosis": "20 mg"},
+    {"fecha": "2025-12-24", "hora_programada": "08:00", "hora_tomada": "", "medicamento":"levotiroxina","dosis":"0.05 mg"},
+
+    {"fecha": "2025-12-25", "hora_programada": "07:30", "hora_tomada": "09:00", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-25", "hora_programada": "08:00", "hora_tomada": "09:30", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
+
+    {"fecha": "2025-12-31", "hora_programada": "07:30", "hora_tomada": "10:00", "medicamento": "omeprazol", "dosis": "20 mg"},
+    {"fecha": "2025-12-31", "hora_programada": "08:00", "hora_tomada": "10:15", "medicamento": "levotiroxina", "dosis": "0.05 mg"}
+]
