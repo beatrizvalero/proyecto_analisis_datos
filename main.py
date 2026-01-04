@@ -5,7 +5,7 @@ import os
 from datetime import datetime, timedelta
 from plyer import notification
 from time import sleep
-from clases import Medicina
+from clases import Medicina, Paciente
 
 
 med1 = Medicina("levotiroxina", 0.05, "mg")
@@ -116,3 +116,8 @@ df["estado"] = estado
 
 df["fecha"] = pd.to_datetime(df["fecha"])
 df["es_finde"] = df["fecha"].dt.dayofweek >= 5
+
+paco = Paciente("paco")
+paco.añadir_medicina(med1)
+paco.añadir_medicina(med2)
+paco.añadir_medicina(med3)
