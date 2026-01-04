@@ -2,7 +2,7 @@ import pandas
 import pandas as pd
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from plyer import notification
 from time import sleep
 from clases import Medicina
@@ -36,8 +36,8 @@ for medicina in data:
 
     lista_medicinas.append(med)
 
-
-datos = [
+columns = ["fecha", "hora_programada", "hora_tomada", "medicamento", "dosis"]
+datos = [# entre semana
     {"fecha": "2025-12-01", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-01", "hora_programada": "08:00", "hora_tomada": "08:05", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
     {"fecha": "2025-12-01", "hora_programada": "21:00", "hora_tomada": "21:00", "medicamento": "ibuprofeno", "dosis": "400 mg"},
@@ -54,13 +54,13 @@ datos = [
 
     {"fecha": "2025-12-05", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-05", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
-
+# fin de semana
     {"fecha": "2025-12-06", "hora_programada": "07:30", "hora_tomada": "", "medicamento":  "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-06", "hora_programada": "08:00", "hora_tomada": "", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
 
     {"fecha": "2025-12-07", "hora_programada": "07:30", "hora_tomada": "08:15", "medicamento": "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-07", "hora_programada": "08:00", "hora_tomada": "09:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
-
+#entre semana
     {"fecha": "2025-12-08", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-08", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
 
@@ -76,14 +76,14 @@ datos = [
 
     {"fecha": "2025-12-12", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-12", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
-
+# fin de semana
     {"fecha": "2025-12-13", "hora_programada": "07:30", "hora_tomada": "", "medicamento": "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-13", "hora_programada": "08:00", "hora_tomada": "", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
 
     {"fecha": "2025-12-14", "hora_programada": "07:30", "hora_tomada": "08:00", "medicamento": "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-14", "hora_programada": "08:00", "hora_tomada": "09:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
     {"fecha": "2025-12-14", "hora_programada": "22:00", "hora_tomada": "22:00", "medicamento": "ibuprofeno", "dosis": "400 mg"},
-
+# entre semana
     {"fecha": "2025-12-15", "hora_programada": "07:30", "hora_tomada": "07:30", "medicamento": "omeprazol", "dosis": "20 mg"},
     {"fecha": "2025-12-15", "hora_programada": "08:00", "hora_tomada": "08:00", "medicamento": "levotiroxina", "dosis": "0.05 mg"},
 
@@ -97,7 +97,19 @@ datos = [
     {"fecha": "2025-12-31", "hora_programada": "08:00", "hora_tomada": "10:15", "medicamento": "levotiroxina", "dosis": "0.05 mg"}
 ]
 
-df = pandas.DataFrame(
+df = pd.DataFrame(
     datos,
     columns=["fecha", "hora_programada", "hora_tomada", "medicamento", "dosis"]
 )
+
+estado = []
+
+for i in range(len(df)):
+    if df["hora_tomada"][i] == "" or pd.isnull(df["hora_tomada"][i]):
+        estado.append("olvidada")
+    elif df["hora_tomada"][i] == df["hora_programada"][i]:
+        estado.append("correcta")
+    else:
+        estado.append("incorrecta")
+
+df["estado"] = estado
