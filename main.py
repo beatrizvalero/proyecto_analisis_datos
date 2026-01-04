@@ -113,3 +113,6 @@ for i in range(len(df)):
         estado.append("incorrecta")
 
 df["estado"] = estado
+
+df["fecha"] = pd.to_datetime(df["fecha"])
+df["es_finde"] = df["fecha"].dt.dayofweek >= 5
