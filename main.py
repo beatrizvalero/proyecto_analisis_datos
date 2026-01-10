@@ -141,3 +141,26 @@ plt.pie(
 plt.axis('equal')
 plt.title("Estado de las tomas del paciente Paco")
 plt.show()
+
+# grafica 2
+
+olvidadas = df[df["estado"] == "olvidada"]
+olvidos_finde = olvidadas[olvidadas["es_finde"]].shape[0]
+olvidos_semana = olvidadas[~olvidadas["es_finde"]].shape[0]
+
+labels = ["Entre semana", "Fin de semana"]
+sizes = [olvidos_semana, olvidos_finde]
+explode = (0, 0.1)
+
+plt.pie(
+    sizes,
+    labels = labels,
+    autopct = '%1.1f%%',
+    startangle = 140,
+    explode = explode,
+    shadow = True
+)
+
+plt.axis('equal')
+plt.title("Olvidos de medicación: entre semana y fin de semana")
+plt.show()
