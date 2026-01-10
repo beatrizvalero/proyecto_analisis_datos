@@ -164,3 +164,18 @@ plt.pie(
 plt.axis('equal')
 plt.title("Olvidos de medicación: entre semana y fin de semana")
 plt.show()
+
+total_tomas = len(df)
+total_olvidos = (df["estado"] == "olvidada").sum()
+
+porcentaje_correctas = (df["estado"] == "correcta").sum() / total_tomas * 100
+
+olvidos_finde = ((df["estado"] == "olvidada") & (df["es_finde"])).sum()
+olvidos_semana = ((df["estado"] == "olvidada") & (~df["es_finde"])).sum()
+
+print("=== Resumen final de Paco ===")
+print("Total tomas:", total_tomas)
+print("Total olvidos:", total_olvidos)
+print(f"Porcentaje correctas: {porcentaje_correctas:.1f}%")
+print("Olvidos entre semana:", olvidos_semana)
+print("Olvidos fin de semana:", olvidos_finde)
