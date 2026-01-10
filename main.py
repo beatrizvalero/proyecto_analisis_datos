@@ -123,3 +123,21 @@ paco = Paciente("paco")
 # paco.añadir_medicina(med3)
 # paco.asignar_historial(df)
 # paco.resumen()
+
+# grafica 1
+
+cont = df["estado"].value_counts()
+
+labels = cont.index
+sizes = cont.values
+
+plt.pie(
+    sizes,
+    labels = labels,
+    autopct = '%1.1f%%',
+    startangle = 140
+)
+
+plt.axis('equal')
+plt.title("Estado de las tomas del paciente Paco")
+plt.show()
