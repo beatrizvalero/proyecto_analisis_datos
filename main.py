@@ -1,10 +1,8 @@
-import pandas
 import pandas as pd
 import json
 import os
 from datetime import datetime, timedelta
-from plyer import notification
-from time import sleep
+import matplotlib.pyplot as plt
 from clases import Medicina, Paciente
 
 
@@ -114,11 +112,14 @@ for i in range(len(df)):
 
 df["estado"] = estado
 
+# print(df)
+
 df["fecha"] = pd.to_datetime(df["fecha"])
 df["es_finde"] = df["fecha"].dt.dayofweek >= 5
 
 paco = Paciente("paco")
-paco.añadir_medicina(med1)
-paco.añadir_medicina(med2)
-paco.añadir_medicina(med3)
-paco.asignar_historial(df)
+# paco.añadir_medicina(med1)
+# paco.añadir_medicina(med2)
+# paco.añadir_medicina(med3)
+# paco.asignar_historial(df)
+# paco.resumen()
